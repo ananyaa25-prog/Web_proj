@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400..800&display=swap" rel="stylesheet">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sick Leave — Room Food Request</title>
+  <link rel="stylesheet" href="form_p.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <div class="bg-grid"></div>
+  <div class="bg-blur"></div>
+
+  <main class="wrapper">
+
+    <!-- Header -->
+    <header class="form-header">
+      <h1>Meal Request</h1>
+    </header>
+
+    <!-- Status Banner (shown after submission) -->
+    <div class="status-banner" id="statusBanner" aria-live="polite"></div>
+
+    <!-- FORM -->
+    <form id="sickLeaveForm" novalidate>
+
+      <!-- Section 1: Student Details -->
+      <section class="form-section">
+        <div class="section-label">
+          <span class="section-num">01</span>
+          <span>Student Details</span>
+        </div>
+
+        <div class="field-grid">
+          <div class="field-group">
+            <label for="fullName">Full Name <span class="req">*</span></label>
+            <input type="text" id="fullName" name="fullName" autocomplete="name"/>
+            <span class="error-msg" id="err-fullName"></span>
+          </div>
+
+          <div class="field-group">
+            <label for="rollNo">Registration Number <span class="req">*</span></label>
+            <input type="text" id="rollNo" name="rollNo" >
+            <span class="error-msg" id="err-rollNo"></span>
+          </div>
+
+          <div class="field-group">
+            <label for="roomNo">Room Number <span class="req">*</span></label>
+            <input type="text" id="roomNo" name="roomNo" />
+            <span class="error-msg" id="err-roomNo"></span>
+          </div>
+
+          <div class="field-group">
+            <label for="phone">Contact Number <span class="req">*</span></label>
+            <input type="tel" id="phone" name="phone"  maxlength="10"/>
+            <span class="error-msg" id="err-phone"></span>
+          </div>
+
+          <div class="field-group full-width">
+            <label for="email">Email Address (Use your VIT Email id) <span class="req">*</span></label>
+            <input type="email" id="email" name="email" />
+            <span class="error-msg" id="err-email"></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: Illness Details -->
+      <section class="form-section">
+        <div class="section-label">
+          <span class="section-num">02</span>
+          <span>Illness Details</span>
+        </div>
+
+        <div class="field-grid">
+          <div class="field-group full-width">
+            <label for="illness">Nature of Illness <span class="req">*</span></label>
+            <select id="illness" name="illness">
+              <option value="">— Select condition —</option>
+              <option value="fever">Fever / High Temperature</option>
+              <option value="viral">Viral Infection / Cold & Flu</option>
+              <option value="stomach">Stomach Ache / Gastritis</option>
+              <option value="headache">Severe Headache / Migraine</option>
+              <option value="injury">Physical Injury / Sprain</option>
+              <option value="other">Other</option>
+            </select>
+            <span class="error-msg" id="err-illness"></span>
+          </div>
+
+          <div class="field-group full-width" id="otherIllnessGroup" style="display:none;">
+            <label for="otherIllness">Please specify <span class="req">*</span></label>
+            <input type="text" id="otherIllness" name="otherIllness" placeholder="Describe your condition briefly"/>
+            <span class="error-msg" id="err-otherIllness"></span>
+          </div>
+
+          <div class="field-group full-width">
+            <label for="reason">Reason for Being Unable to Visit Mess <span class="req">*</span></label>
+            <textarea id="reason" name="reason" rows="4" placeholder="Briefly explain your symptoms"></textarea>
+            <span class="char-counter"><span id="reasonCount">0</span> / 300</span>
+            <span class="error-msg" id="err-reason"></span>
+          </div>
+
+          <div class="field-group">
+            <label for="startDate">From Date <span class="req">*</span></label>
+            <input type="date" id="startDate" name="startDate"/>
+            <span class="error-msg" id="err-startDate"></span>
+          </div>
+
+          <div class="field-group">
+            <label>To Date</label>
+            <input type="text" id="endDate" disabled placeholder="Auto: 3 days from start"/>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3: Prescription Upload -->
+      <section class="form-section">
+        <div class="section-label">
+          <span class="section-num">03</span>
+          <span>Prescription Upload</span>
+          <span class="optional-tag">Optional</span>
+        </div>
+
+        <!-- Info Cards -->
+        <div class="info-cards">
+          <div class="info-card approved">
+            <div class="info-icon">✅</div>
+            <div>
+              <strong>With Health Center Report</strong>
+              <p>Request is <em>auto-approved</em>. Meals delivered for 3 days.</p>
+            </div>
+          </div>
+          <div class="info-card pending">
+            <div class="info-icon">⏳</div>
+            <div>
+              <strong>Without Health Center Report</strong>
+              <p>Request <em>pending</em>. Warden approval pending</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Upload Zone -->
+        <div class="upload-zone" id="uploadZone">
+          <input type="file" id="prescription" name="prescription" accept=".pdf,.jpg,.jpeg,.png" hidden/>
+          <div class="upload-inner" id="uploadInner">
+            <div class="upload-icon">📄</div>
+            <p class="upload-title">Drag & drop your prescription here</p>
+            <p class="upload-sub">PDF, JPG or PNG · Max 5 MB</p>
+            <button type="button" class="upload-btn" id="uploadBtn">Browse File</button>
+          </div>
+          <div class="file-preview" id="filePreview" style="display:none;"></div>
+        </div>
+        <span class="error-msg" id="err-prescription"></span>
+      </section>
+
+      
+
+      <!-- Declaration -->
+      <div class="declaration">
+        <label class="checkbox-label">
+          <input type="checkbox" id="declare" name="declare"/>
+          <span class="checkbox-custom"></span>
+          <span>I declare that the information provided is true. I understand that misuse of this facility may result in disciplinary action.</span>
+        </label>
+        <span class="error-msg" id="err-declare"></span>
+      </div>
+
+      <!-- Submit -->
+      <div class="submit-row">
+        <button type="button" class="btn-reset" id="resetBtn">Clear Form</button>
+        <button type="submit" class="btn-submit" id="submitBtn">
+          <span class="btn-text">Submit Request</span>
+          <span class="btn-loader" style="display:none;">⏳ Submitting…</span>
+        </button>
+      </div>
+
+    </form>
+
+    <!-- Success Card (shown after submit) -->
+    <div class="success-card" id="successCard" style="display:none;">
+      <div class="success-icon" id="successIcon"></div>
+      <h2 id="successTitle"></h2>
+      <p id="successMessage"></p>
+      <div class="success-meta" id="successMeta"></div>
+      <button class="btn-submit" id="newRequestBtn" onclick="location.reload()">Submit Another Request</button>
+    </div>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
